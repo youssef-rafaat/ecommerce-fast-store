@@ -47,8 +47,9 @@ export class LoginComponent {
           this._toastr.success('Login Successful!', 'Success');
           this.isLoading = false
         },
-        error: () =>{
+        error: (err) => {
           this.isLoading = false
+          this._toastr.error(err?.error?.message || 'Incorrect email or password', 'Login failed');
         },
         complete: () => {
           this._route.navigate(['/home']);
