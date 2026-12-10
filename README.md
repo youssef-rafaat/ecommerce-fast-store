@@ -1,74 +1,44 @@
-## 🛒 eCommerce Fast Store
+# Fast Store — Angular E-Commerce
 
-### ✨ Overview
-eCommerce Fast Store is a modern and responsive web application built with Angular, designed for seamless online shopping experiences. It allows users to browse, add products to their cart, manage orders, and securely checkout. With a sleek UI and an intuitive interface, this app provides a great experience for customers looking to shop online.
+A complete storefront built with Angular 17: authentication, a product catalogue with search and filters, cart, multi-step checkout and order history. Dark mode and English/Arabic switching throughout.
 
----
+**Live demo:** https://ecommerce-fast-store.vercel.app
+**API:** Route Academy public API (`https://ecommerce.routemisr.com/api/v1`)
 
-### 🌟 Features
-👉 **User Authentication** – Sign up, log in, and manage user profiles.  
-👉 **Product Browse & Search** – Explore a wide range of products with easy search functionality.  
-👉 **Shopping Cart Management** – Add, remove, and view items in the cart.  
-👉 **Order Processing** – Seamless order management from cart to checkout.  
-👉 **Dark Mode** – Switch between light and dark themes.  
-👉 **Multi-language Support** – Easily switch between different languages using built-in translation.  
-👉 **Responsive Design** – Fully functional across all device sizes.
+## Features
 
----
+- **Authentication** — register, login, forgot password. JWT stored client-side, attached to every request by an HTTP interceptor, with route guards for signed-in and signed-out areas.
+- **Catalogue** — home page, products with search and pagination, categories, brands, and detail pages with related products.
+- **Cart** — add, update quantity, remove; cart count in the navbar; guest cart is kept until login.
+- **Checkout** — multi-step: shipping address, then online or cash payment. Order confirmation page with the order details.
+- **Order history** — all orders with status and line items.
+- **i18n** — English and Arabic with `@ngx-translate`, direction switches with the language.
+- **Dark mode** — theme toggle persisted in local storage.
+- **UX** — toast notifications, spinners, SweetAlert confirmations, carousels, and a responsive layout from 390px up.
 
-### 🛠️ Tech Stack
-- **Frontend:** Angular, TypeScript, SCSS  
-- **State Management:** RxJS  
-- **UI Framework:** Bootstrap, PrimeNG, ngx-toastr  
-- **Backend:** Node.js (Assumed), REST API  
-- **Authentication:** JWT
+## Stack
 
----
+| | |
+|---|---|
+| Framework | Angular 17 (standalone components, SSR build with prerendering) |
+| State / data | RxJS services, HTTP interceptors, JWT |
+| UI | Bootstrap 5, ng-bootstrap, ngx-owl-carousel, ngx-toastr, SweetAlert2, Font Awesome |
+| i18n | @ngx-translate/core |
+| Build | Angular CLI 17 |
+| Deploy | Vercel (static, `dist/ecommerce-fresh-cart/browser`) |
 
-### 📂 Project Structure
-```
-ecommerce-fast-store/
-│── src/
-│   ├── app/
-│   │   ├── core/          # Core modules & services
-│   │   ├── feature/       # Feature modules (e.g., auth, products, orders)
-│   │   ├── shared/        # Shared components, directives, pipes
-│── angular.json           # Angular project configuration
-│── package.json           # Dependencies & scripts
-│── README.md              # Project documentation like this
-```
+## Run locally
 
----
-
-### 📌 Installation & Setup
-#### 1️⃣ Clone the Repository
-```bash
-git clone https://github.com/YOUSSEF-R-KAMEL/eCommerce-Fast-Store.git
-cd eCommerce-Fast-Store
-```
-
-#### 2️⃣ Install Dependencies
 ```bash
 npm install
+npm start        # http://localhost:4200
+npm run build    # production build
 ```
 
-#### 3️⃣ Run the Development Server
-```bash
-ng serve
-```
-Then open `http://localhost:4200/` in your browser.
+## Demo login
 
-#### 4️⃣ Build for Production
-```bash
-ng build --configuration production
-```
+Register a new account from the sign-up page; the demo API accepts new users and keeps their carts and orders.
 
----
+## Notes
 
-
-### 📱 Contact
-For any inquiries, reach out:  
-- **portfolio:** https://youssef-raafat-angular-portfolio.vercel.app/home
-- **Email:** se.youssefrafat@gmail.com
-- **phone:** +20 01278004938
-- **linkedin:** https://www.linkedin.com/in/youssef-raafat-695591203
+The backend is the public Route Academy teaching API, so data (products, users) is shared with other students using it. Nothing secret is stored in this repository.
